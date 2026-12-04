@@ -36,6 +36,17 @@
   font-size: 1.3rem;
 }
 
+.ytaf-ui-cycle {
+  display: block;
+  font: inherit;
+  font-size: 1.3rem;
+  color: inherit;
+  background-color: transparent;
+  border: 0;
+  padding: 0;
+  text-align: left;
+}
+
 .ytaf-notification-container {
   position: absolute;
   right: 10px;

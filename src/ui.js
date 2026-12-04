@@ -65,6 +65,33 @@ function createConfigCheckbox(key) {
   return elmLabel;
 }
 
+/**
+ * A button that cycles through a fixed list of values on each OK/click.
+ * Used instead of `<select>`, which doesn't work with our key handling.
+ * @param {string} key Config option
+ * @param {unknown[]} values Values to cycle through, in order
+ * @param {(value: unknown) => string} format Label for a value
+ */
+function createConfigCycle(key, values, format) {
+  const elmButton = document.createElement('button');
+  elmButton.type = 'button';
+  elmButton.className = 'ytaf-ui-cycle';
+
+  const render = (value) => {
+    elmButton.textContent = `${configGetDesc(key)}: ${format(value)}`;
+  };
+
+  elmButton.addEventListener('click', () => {
+    const idx = values.indexOf(configRead(key));
+    configWrite(key, values[(idx + 1) % values.length]);
+  });
+
+  configAddChangeListener(key, (evt) => render(evt.detail.newValue));
+  render(configRead(key));
+
+  return elmButton;
+}
+
 function createOptionsPanel() {
   const elmContainer = document.createElement('div');
 
@@ -130,6 +157,15 @@ function createOptionsPanel() {
   elmContainer.appendChild(createConfigCheckbox('forceHighResVideo'));
   elmContainer.appendChild(createConfigCheckbox('removeEndscreen'));
   elmContainer.appendChild(createConfigCheckbox('disableYouThere'));
+
+  const elmYouThereBlock = document.createElement('blockquote');
+  elmYouThereBlock.appendChild(
+    createConfigCycle('youThereMaxHours', [12, 24, 0], (h) =>
+      h > 0 ? `${h} h` : 'never'
+    )
+  );
+  elmContainer.appendChild(elmYouThereBlock);
+
   elmContainer.appendChild(createConfigCheckbox('autoAccountSelect'));
   elmContainer.appendChild(createConfigCheckbox('enableSponsorBlock'));
 

@@ -78,6 +78,13 @@ const configOptions = new Map([
     }
   ],
   [
+    'youThereMaxHours',
+    {
+      default: 12,
+      desc: 'Still pause after no remote input for'
+    }
+  ],
+  [
     'autoAccountSelect',
     {
       default: false,
